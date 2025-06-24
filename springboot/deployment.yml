@@ -44,6 +44,13 @@ spec:
        - name: init-mydb
          image: busybox:1.28
          command: ['sh', '-c', "until nslookup mysql-svc.$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace).svc.cluster.local; do echo waiting for mydb; sleep 2; done"]
+         resources:
+            limits:
+              cpu: 400m
+              memory: 500Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
      containers:
        - name: main
          #image: adamtravis/wezvatechspringboot:may25
