@@ -40,6 +40,8 @@ spec:
                 operator: In
                 values:
                 - ssd
+     imagePullSecrets:
+       - name: ecr-secret
      initContainers:
        - name: init-mydb
          image: busybox:1.28
@@ -53,8 +55,8 @@ spec:
               memory: 128Mi
      containers:
        - name: main
-         #image: adamtravis/wezvatechspringboot:may25
-         image: adamtravis/wezvatechspringboot:testnew
+         image: 001647536300.dkr.ecr.ap-south-1.amazonaws.com/wezvatechbackend:rel2
+         #image: adamtravis/wezvatechspringboot:testnew
          imagePullPolicy: IfNotPresent
          ports:
            - containerPort: 8080
@@ -62,14 +64,14 @@ spec:
            httpGet:
               path: /actuator/health/liveness
               port: 8080
-           initialDelaySeconds: 30
+           initialDelaySeconds: 90
            periodSeconds:  45 
            timeoutSeconds:  5
          readinessProbe:
            httpGet:
               path: /actuator/health/readiness
               port: 8080
-           initialDelaySeconds: 30
+           initialDelaySeconds: 90
            timeoutSeconds:  5
            periodSeconds: 5
          resources:
