@@ -15,8 +15,8 @@ nodes:
     hostPort: 32000
     listenAddress: "0.0.0.0"
     protocol: TCP
-  - containerPort: 33000
-    hostPort: 33000
+  - containerPort: 32100
+    hostPort: 32100
     listenAddress: "0.0.0.0"
     protocol: TCP
 - role: worker

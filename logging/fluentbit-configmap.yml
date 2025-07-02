@@ -41,6 +41,17 @@ data:
         Suppress_Type_Name On
         Logstash_Format On
 
+    [OUTPUT]
+        Name          s3
+        Match         *
+        bucket        wezvatech-opensearch-backup
+        region        ap-south-1
+        s3_key_format /logs/$TAG/$UUID.log
+        store_dir     /var/log/s3
+        upload_chunk_size 10M
+        upload_timeout 60
+        use_put_object On
+
   parsers.conf: |
     [PARSER]
         Name         docker
