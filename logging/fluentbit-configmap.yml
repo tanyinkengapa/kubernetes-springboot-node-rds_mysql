@@ -30,7 +30,7 @@ data:
     [OUTPUT]
         Name            opensearch
         Match           *
-        Host            da4qcttavkzw0m7jk9f4.ap-south-1.aoss.amazonaws.com
+        Host            dqxgsaexvmzmtdg3pima.ap-south-1.aoss.amazonaws.com
         AWS_Service_Name aoss
         Port            443
         TLS             On
