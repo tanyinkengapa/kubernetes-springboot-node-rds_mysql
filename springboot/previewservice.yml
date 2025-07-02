@@ -10,7 +10,7 @@ spec:
     protocol: TCP
     targetPort: 8080
     name: http
-    nodePort: 31000
+    nodePort: 31100
   selector:
     app.kubernetes.io/name: wezvaspringbootapp
   type: NodePort
