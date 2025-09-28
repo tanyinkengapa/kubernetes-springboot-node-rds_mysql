@@ -17,7 +17,7 @@ spec:
       serviceAccountName: fluentbit
       containers:
         - name: fluent-bit
-          image: fluent/fluent-bit:2.1.10
+          image: fluent/fluent-bit:4.0
           env:
             - name: AWS_ACCESS_KEY_ID
               valueFrom:
